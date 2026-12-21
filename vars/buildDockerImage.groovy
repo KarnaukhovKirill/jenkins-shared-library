@@ -1,3 +1,7 @@
 def call() {
-    sh 'docker build -t "$IMAGE_NAME:$APP_VERSION" .'
+    sh '''
+            docker build \
+                --build-arg APP_VERSION="$APP_VERSION" \
+                -t "$IMAGE_NAME:$APP_VERSION" .
+        '''
 }
